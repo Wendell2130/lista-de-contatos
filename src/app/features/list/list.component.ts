@@ -19,18 +19,10 @@ export class ListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.reloadContacts();
+   
   }
 
-  reloadContacts(): void {
-    this.contactService.getContacts().subscribe((contacts) => {
-      this.contactService.filteredContactsArray = contacts.sort((a, b) =>
-        a.name.localeCompare(b.name)
-      );
-
-      this.contactService.setOriginalContactsArrayData(contacts);
-    });
-  }
+ 
 
   openModal(contactId?: string): void {
     const dialogRef = this.dialog.open(ContactModalComponent, {
@@ -40,16 +32,12 @@ export class ListComponent implements OnInit {
       },
     });
 
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result) {
-        this.reloadContacts();
-      }
-    });
+    // dialogRef.afterClosed().subscribe((result) => {
+    //   if (result) {
+    //     this.reloadContacts();
+    //   }
+    // });
   }
 
-  deleteContact(contactId: string): void {
-    this.contactService.deleteContact(contactId).subscribe(() => {
-      this.reloadContacts();
-    });
-  }
+  
 }

@@ -7,23 +7,13 @@ import { Contact } from '../../models/interfaces/contact';
   providedIn: 'root'
 })
 export class ContactService {
-  public searchParam = new BehaviorSubject<string>("");
-  public filteredContactsArray: Contact[] = [];
 
-  // private highestId: number = 0;
-  private originalContactsArray: Contact[] = [];
-  private originalContactsArray$ = new BehaviorSubject<Contact[]>([]);
-
-  private readonly API = "http://localhost:3000/contacts";
+ private readonly API = "http://localhost:3000/contacts";
 
   constructor(private http: HttpClient) { }
 
   public getContacts(): Observable<Contact[]> {
     return this.http.get<Contact[]>(this.API);
-  }
-
-  public getContactById(id: string): Observable<Contact> {
-    return this.http.get<Contact>(`${this.API}/${id}`);
   }
 
   public addContact(contact: Partial<Contact>): Observable<Contact> {
@@ -40,32 +30,7 @@ export class ContactService {
     return this.http.delete(`${this.API}/${id}`);
   }
 
-  public changeSearchParam(data: string): void {
-    this.searchParam.next(data);
-    this.searchInArray();
-  }
+ 
 
-  public searchInArray() {
-    this.filteredContactsArray = this.originalContactsArray$.value.filter((contact) => {
-      return Object.values(contact).some((contact) => {
-        if(contact && typeof contact === "string" || contact === "number"){
-          return contact.toString().toLowerCase().startsWith(this.searchParam.value.toLowerCase())
-        } else return false
-      });
-    });
-  }
-
-  public setOriginalContactsArrayData(data: Contact[]): void {
-    this.originalContactsArray = data;
-    this.originalContactsArray$.next(data);
-  }
-
-  public findContactById(contactId: string): Contact | undefined {
-    return this.originalContactsArray.find(contact => contact.id === contactId);
-  }
-
-  public clearSearch(): void {
-    this.searchParam.next("");
-    this.filteredContactsArray = [...this.originalContactsArray];
-  }
+ 
 }

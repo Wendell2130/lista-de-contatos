@@ -46,9 +46,5 @@ export class AppComponent {
     
   }
 
-  public handleKeydown($event: Event) {
-    setTimeout(() => {
-      this.contactService.changeSearchParam(($event.target as HTMLInputElement).value);
-    }, 200)
-  }
+ 
 }

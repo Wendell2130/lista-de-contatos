@@ -1,6 +1,6 @@
 <mat-card class="contact-card">
   <div class="card-header">
-    <div class="avatar">{{ getInitials() }}</div>
+    <!-- <div class="avatar">{{ getInitials() }}</div> -->
 
     <div class="info">
       <h3 class="name">{{ contact.name }}</h3>
@@ -23,7 +23,7 @@
         color="warn"
         class="delete-btn"
         title="Remover contato"
-        (click)="removeContact(contact.id)"
+       
       >
         <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
       </button>

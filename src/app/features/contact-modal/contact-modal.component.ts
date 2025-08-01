@@ -33,10 +33,7 @@ export class ContactModalComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    if (this.data.edit && this.data.contactId) {
-      this.contactBeingEdited = this.contactService.findContactById(
-        this.data.contactId
-      );
+    
 
       this.contactForm.patchValue({
         name: this.contactBeingEdited?.name,
@@ -46,63 +43,12 @@ export class ContactModalComponent implements OnInit {
     }
   }
 
-  public saveChanges(): void {
-    if (this.data.contactId) {
-      const { name, email, phone } = this.contactForm.value;
+  
 
-      const updatedContact: Contact = {
-        id: this.data.contactId!,
-        name,
-        email,
-        phone,
-      };
+     
+  
 
-      this.contactService.updateContact(updatedContact).subscribe(() => {
-        this.snackBar.open('Informações do contato foram atualizadas!', 'Fechar', {
-          duration: 3000,
-        });
+ 
 
-        this.reloadContacts();
+  
 
-        this.clearSearchAndCloseModal();
-      });
-    }
-
-  }
-
-  public reloadContacts(): void {
-    this.contactService.getContacts().subscribe((contacts) => {
-      this.contactService.filteredContactsArray = contacts.sort((a, b) =>
-        a.name.localeCompare(b.name)
-      );
-
-      this.contactService.setOriginalContactsArrayData(contacts);
-    });
-  }
-
-  public addContact(): void {
-    const { name, email, phone } = this.contactForm.value;
-
-    const newContact: Partial<Contact> = { name, email, phone };
-
-    this.contactService.addContact(newContact).subscribe(() => {
-      this.snackBar.open('Novo Contato adicionado!', 'Fechar', {
-        duration: 3000,
-      });
-
-      this.reloadContacts();
-
-      this.clearSearchAndCloseModal();
-    });
-  }
-
-  private clearSearchAndCloseModal(): void {
-    this.contactService.clearSearch();
-
-    this.dialogRef.close(true);
-  }
-
-  closeByBtn(): void {
-    this.dialogRef.close();
-  }
-}
