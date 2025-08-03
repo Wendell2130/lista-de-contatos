@@ -1,6 +1,8 @@
-
-<div class="container">
-  <div class="content" *ngFor="let contact of contacts">
+<button mat-button (click)="updateFilteredContacts()">altera</button>
+<div class="container"  *ngFor="let contact of contactsFiltered">
+  
+  <div class="content">
+    
     <img class="img" [src]="url" alt="">
     <div style="flex:1;align-self: center;padding:0 20px">
       <h3 style="margin-left:20px;"> {{contact.name}}</h3> 
