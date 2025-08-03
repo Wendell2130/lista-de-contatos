@@ -8,7 +8,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-
+import {MatListModule} from '@angular/material/list';
 @NgModule({
   declarations: [],
   imports: [
@@ -20,7 +20,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     MatCardModule,
     MatDialogModule,
     MatInputModule,
-    MatFormFieldModule,
+    MatFormFieldModule,MatListModule
     
   ],
   exports:[
@@ -32,7 +32,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     MatCardModule,
     MatDialogModule,
     MatInputModule,
-    MatFormFieldModule
+    MatFormFieldModule,MatListModule
   ]
 })
 export class MaterialModule { }

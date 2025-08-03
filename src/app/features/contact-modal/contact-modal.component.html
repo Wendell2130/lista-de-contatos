@@ -2,7 +2,7 @@
   <div class="headerDialog">
     <p *ngIf="data.edit">Editar Contato Existente:</p>
     <p *ngIf="!data.edit">Criar Novo Contato:</p>
-     <button mat-icon-button class="closeBtn" >
+     <button mat-icon-button class="closeBtn"mat-dialog-close>
           <mat-icon>close</mat-icon>
       </button>
   </div> <br><br>
@@ -51,12 +51,14 @@
     </mat-form-field>
   </form> <br><br>
 
-  <button *ngIf="data.edit" class="no-box-shadow" mat-fab extended  [disabled]="contactForm.invalid && data.edit">
+  <button *ngIf="data.edit" class="no-box-shadow"
+     mat-fab extended  
+      [disabled]="contactForm.invalid && data.edit" (click)="updateContact()">
     <mat-icon fontSet="material-icons-outlined">save</mat-icon>
     Salvar alterações
   </button>
 
-  <button *ngIf="!data.edit" class="no-box-shadow" mat-fab extended  [disabled]="contactForm.invalid && !data.edit">
+  <button *ngIf="!data.edit" class="no-box-shadow" mat-fab extended  [disabled]="contactForm.invalid && !data.edit" (click)="createContact()">
     <mat-icon fontSet="material-icons-outlined">add_box</mat-icon>
     Criar contato
   </button>

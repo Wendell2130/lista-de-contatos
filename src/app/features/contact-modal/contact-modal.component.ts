@@ -21,7 +21,7 @@ export class ContactModalComponent implements OnInit {
   public contactForm: FormGroup = new FormGroup({
     name: new FormControl('', [Validators.required, Validators.minLength(2)]),
     email: new FormControl('', [Validators.required, Validators.email]),
-    phone: new FormControl('',  [Validators.required,  Validators.minLength(10)]),
+    phone: new FormControl('', [Validators.required, Validators.minLength(10)]),
   });
 
   constructor(
@@ -30,25 +30,69 @@ export class ContactModalComponent implements OnInit {
     private dialogRef: MatDialogRef<ContactModalComponent>,
     private contactService: ContactService,
     private snackBar: MatSnackBar
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    
 
-      this.contactForm.patchValue({
-        name: this.contactBeingEdited?.name,
-        email: this.contactBeingEdited?.email,
-        phone: this.contactBeingEdited?.phone,
+    if (this.data.edit && !!this.data.contactId) {
+
+
+      this.contactService.getContactById(this.data.contactId).subscribe((contact) => {
+        this.contactBeingEdited = contact;
+        this.contactForm.patchValue({
+          name: contact.name,
+          email: contact.email,
+          phone: contact.phone,
+        });
+
       });
+
     }
+
+
+
+  }
+  createContact() {
+
+    this.contactService.addContact(this.contactForm.value).subscribe({
+      next: (isAdd) => {
+        if (!!isAdd) {
+          this.contactForm.reset();
+          this.snackBar.open("adicionado", "Fechar", { duration: 3000 }).
+            onAction().subscribe(() => {
+              this.snackBar.dismiss();
+            });
+        }
+      },
+      error: (err) => {
+        this.dialogRef.close();
+        this.snackBar.open("Erro: ", "Fechar",
+          {
+            duration: 3000,
+            verticalPosition: 'top'
+          })
+          .onAction().subscribe(() => {
+            this.snackBar.dismiss();
+          });
+      }
+    })
   }
 
-  
+  updateContact() {
+    const id = this.contactBeingEdited?.id;
+    this.contactService.updateContact({ id, ...this.contactForm.value }).
+      subscribe((c) => {
+       this.dialogRef.close();
+        if (!!c) {
+         
+          this.snackBar.open("Alteração Efetuada!", "Fechar",
+            { duration: 3000 }).onAction().subscribe(() => {
 
-     
-  
+              this.snackBar.dismiss();
+            })
+        }
+      })
+  }
 
- 
-
-  
+}
 

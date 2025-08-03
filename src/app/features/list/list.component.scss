@@ -1,7 +1,19 @@
-.contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px;
+.container {
+  
+  width: 80%;
+  margin: 0 auto;
  
+}
+
+.content {
+  display:flex;
+ margin: 10px 0;
+ box-shadow: 1px;
+ padding: 10px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+.img{
+  width: 50px;
+  border-radius: 50%;
 }

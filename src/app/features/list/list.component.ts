@@ -3,6 +3,8 @@ import { Contact } from '../../models/interfaces/contact';
 import { ContactService } from '../../core/services/contact.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ContactModalComponent } from '../contact-modal/contact-modal.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-list',
@@ -11,33 +13,44 @@ import { ContactModalComponent } from '../contact-modal/contact-modal.component'
   styleUrl: './list.component.scss',
 })
 export class ListComponent implements OnInit {
-  contacts: Contact[] = [];
-
+  contacts:Contact[] | undefined;
+  url='https://thispersondoesnotexist.com/'
   constructor(
     public contactService: ContactService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private snackBar:MatSnackBar
   ) {}
 
   ngOnInit(): void {
+  this.contactService.contacts$.subscribe((contacts)=>{
+    this.contacts=contacts
+  });
+  
+    
+
    
   }
 
- 
-
   openModal(contactId?: string): void {
+   
     const dialogRef = this.dialog.open(ContactModalComponent, {
       data: {
         edit: !!contactId,
         contactId: contactId,
-      },
+      }
+      
     });
 
-    // dialogRef.afterClosed().subscribe((result) => {
-    //   if (result) {
-    //     this.reloadContacts();
-    //   }
-    // });
+    
   }
-
+  deleteContact(id:string){
+    console.log('deleteContact')
+    this.contactService.deleteContact(id).subscribe(()=>{
+        this.snackBar.open("Excluido","Fechar",{duration:3000}).
+         onAction().subscribe(()=>{
+          this.snackBar.dismiss();
+         })
+    });
+  }
   
 }

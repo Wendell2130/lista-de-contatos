@@ -1,64 +1,22 @@
 {
   "contacts": [
     {
-      "id": "7a2f",
-      "name": "Luna",
-      "email": "luna.smith@outlook.com",
-      "phone": "54983217654"
-    },
-    {
-      "id": "4b9e",
-      "name": "Rafael",
-      "email": "rafael.gomes@yahoo.com",
-      "phone": "21975436821"
-    },
-    {
       "id": "1c8d",
-      "name": "Sophia",
+      "name": "SophiaaA",
       "email": "sophia.martins@gmail.com",
       "phone": "11986543278"
     },
     {
-      "id": "6e5g",
-      "name": "Enzo",
-      "email": "enzo.ferreira@hotmail.com",
-      "phone": "47912345678"
-    },
-    {
-      "id": "3f7h",
-      "name": "Isabella",
-      "email": "isabella.costa@icloud.com",
-      "phone": "31987654321"
-    },
-    {
-      "id": "9k2m",
-      "name": "Miguel",
-      "email": "miguel.santos@protonmail.com",
-      "phone": "85991234567"
-    },
-    {
       "id": "2n4p",
-      "name": "Alice",
+      "name": "Alice1",
       "email": "alice.oliveira@live.com",
       "phone": "21999887766"
     },
     {
-      "id": "8q6r",
-      "name": "Gustavo",
-      "email": "gustavo.rodrigues@mail.com",
-      "phone": "11955443322"
-    },
-    {
-      "id": "5t1v",
-      "name": "Valentina",
-      "email": "valentina.lima@fastmail.com",
-      "phone": "47988776655"
-    },
-    {
-      "id": "0w9x",
-      "name": "Daniel",
-      "email": "daniel.alves@zoho.com",
-      "phone": "81977665544"
+      "id": "347c",
+      "name": "WENDELL ",
+      "email": "wendell2009@hotmail.com",
+      "phone": "87991619751"
     }
   ]
 }
