@@ -45,6 +45,9 @@ export class AppComponent {
     });
     
   }
+  filterContacts(){
+    this.contactService.filterContacts(this.searchValue);
+  }
 
  
 }

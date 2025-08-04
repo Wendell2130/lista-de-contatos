@@ -1,20 +1,24 @@
-<button mat-button (click)="updateFilteredContacts()">altera</button>
-<div class="container"  *ngFor="let contact of contactsFiltered">
-  
+<div class="container" *ngFor="let contact of contacts;let i=index">
+
   <div class="content">
-    
-    <img class="img" [src]="url" alt="">
+
+    <img class="img" [src]="url+contact.name+'.png'" alt="">
     <div style="flex:1;align-self: center;padding:0 20px">
-      <h3 style="margin-left:20px;"> {{contact.name}}</h3> 
-      
+      <p style="margin-left:20px;">
+        <strong>
+          {{contact.name}}
+        </strong> <br>
+         <span ><small>({{contact.phone.slice(0,2)}}) {{contact.phone.slice(2,7)}}-{{contact.phone.slice(7)}}</small>
+          </span>
+      </p>
+
+
     </div>
-      <button mat-icon-button style="align-self: center" (click)="openModal(contact.id)"> 
-        <mat-icon>edit</mat-icon>
-      </button>
+    <button mat-icon-button style="align-self: center" (click)="openModal(contact.id)">
+      <mat-icon>edit</mat-icon>
+    </button>
     <button mat-icon-button style="align-self: center" (click)="deleteContact(contact.id)">
-       <mat-icon>delete</mat-icon>
-      </button>
+      <mat-icon>delete</mat-icon>
+    </button>
   </div>
 </div>
-  
- 

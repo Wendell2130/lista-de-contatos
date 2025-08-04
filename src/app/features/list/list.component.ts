@@ -15,7 +15,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class ListComponent implements OnInit {
   contacts: Contact[] | undefined;
   contactsFiltered: Contact[] | undefined;
-  url = 'https://thispersondoesnotexist.com/'
+  url = 'https://robohash.org/';
+  timestamp=Date.now();
+  mask="(00) 0000-0000"
   constructor(
     public contactService: ContactService,
     private dialog: MatDialog,
@@ -24,8 +26,8 @@ export class ListComponent implements OnInit {
 
   ngOnInit(): void {
     this.contactService.contacts$.subscribe((contacts) => {
-      this.contacts = contacts;
-      this.contactsFiltered = contacts;
+      this.contacts = contacts.sort((a,b)=>a.name.localeCompare(b.name));
+    
     });
   }
 
@@ -41,23 +43,23 @@ export class ListComponent implements OnInit {
     });
   }
   deleteContact(id: string) {
-    console.log('deleteContact')
-    this.contactService.deleteContact(id).subscribe(() => {
-      this.snackBar.open("Excluido", "Fechar", { duration: 3000 }).
+    const confirmation=confirm("Deseja realmente excluir?");
+    if(confirmation){
+      this.contactService.deleteContact(id).subscribe(() => {
+      this.snackBar.open("Exclusão Efetuada!", "Fechar", { duration: 3000 }).
         onAction().subscribe(() => {
           this.snackBar.dismiss();
         })
     });
+    }else{
+      this.snackBar.open("Contato NÃO Excluído!", "Fechar", { duration: 3000 }).
+        onAction().subscribe(() => {
+          this.snackBar.dismiss();
+        })
+    }
+    
   }
 
-  updateFilteredContacts(){
-     this.contactsFiltered=[{
-      id: "0w9x",
-      name: "Daniel",
-      email: "daniel.alves@zoho.com",
-      phone: "81977665544"
-    }]
-     
-  }
+ 
 
 }

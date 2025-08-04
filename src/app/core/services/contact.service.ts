@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, of, Subject, tap } from 'rxjs';
+import { BehaviorSubject, filter, map, Observable, of, Subject, tap } from 'rxjs';
 import { Contact } from '../../models/interfaces/contact';
 
 @Injectable({
@@ -11,6 +11,7 @@ export class ContactService {
   private readonly API = "http://localhost:3000/contacts";
   private contactsSubject = new BehaviorSubject<Contact[]>([]);
   public contacts$ = this.contactsSubject.asObservable();
+ 
 
   constructor(private http: HttpClient) {
     this.getContacts().subscribe((contacts) => {
@@ -20,9 +21,12 @@ export class ContactService {
 
   }
 
-  private getContacts(): Observable<Contact[]> {
-    return this.http.get<Contact[]>(this.API);
+  private getContacts(term:string=''): Observable<Contact[]> {
+    return this.http.get<Contact[]>(this.API).pipe(map((contacts)=>
+      contacts.filter((contact)=>contact.name.toLowerCase().includes(term.toLowerCase()))));
+   
   }
+  
   public getContactById(id: string): Observable<Contact> {
     return this.http.get<Contact>(`${this.API}/${id}`)
   }
@@ -56,7 +60,11 @@ export class ContactService {
     }));
   }
 
-
+  public filterContacts(term:string){
+    this.getContacts(term).subscribe((contacts)=>{
+      this.contactsSubject.next(contacts);
+    })
+  }
 
 
 }
